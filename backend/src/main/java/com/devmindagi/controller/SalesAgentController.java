@@ -21,7 +21,7 @@ public class SalesAgentController {
 
 	@PostMapping("/chat")
 	public ChatResponse chat(@RequestBody ChatRequest request) {
-		String reply = salesAgentService.getReply(request.getMessage());
+		String reply = salesAgentService.getReply(request.getSessionId(), request.getMessage());
 		return new ChatResponse(reply);
 	}
 }
